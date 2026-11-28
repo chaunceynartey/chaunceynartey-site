@@ -35,6 +35,7 @@ h1,h2,h3{font-weight:400}
 .hero-grid{position:relative;flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
 .hero h1{font-size:clamp(44px,6vw,100px);line-height:.95;letter-spacing:-.02em}
 .cyc{display:block;position:relative;height:1.08em;overflow:hidden;margin:.06em 0 .04em}
+.cyc.cyc2 span{color:#2a55e5}.cyc2::after{background:#0b1226}
 .cyc span{position:absolute;left:0;top:0;white-space:nowrap;font-style:italic;color:#ffff33;transition:transform .55s cubic-bezier(.7,0,.25,1),opacity .55s}
 .cyc span.in{transform:translateY(0);opacity:1}
 .cyc span.out{transform:translateY(-105%);opacity:0}
@@ -44,14 +45,21 @@ h1,h2,h3{font-weight:400}
 .hero-sub{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:#d6dcef;max-width:46ch;margin-top:26px}
 .hero-sub b{color:#fff}
 
-/* load stage: chips collapse into one Now card */
-.stage{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
-.stage .chip{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));background:rgba(255,255,255,.08);border:1px solid rgba(159,182,255,.35);color:#d6dcef;font-size:14px;font-weight:700;padding:9px 15px;border-radius:999px;white-space:nowrap;transition:left .9s cubic-bezier(.7,0,.25,1),top .9s cubic-bezier(.7,0,.25,1),opacity .7s,transform .9s;animation:drift 6s ease-in-out infinite alternate;animation-delay:var(--d)}
+/* load stage: a real person, his open loops floating beside him like thoughts, collapsing into one Now card */
+.stage{position:relative;width:100%;max-width:640px;aspect-ratio:3/2;justify-self:center;border-radius:28px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0% 30%;filter:contrast(1.05)}
+.stage .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,18,38,0) 30%,rgba(11,18,38,.35) 100%);transition:background .8s}
+.stage.held .veil{background:rgba(11,18,38,.55)}
+.stage .chip{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));background:rgba(11,18,38,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(159,182,255,.45);color:#efe9df;font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:left .9s cubic-bezier(.7,0,.25,1),top .9s cubic-bezier(.7,0,.25,1),opacity .7s,transform .9s;animation:drift 5s ease-in-out infinite alternate;animation-delay:var(--d)}
 .stage .chip.hot{background:#b23a2e;border-color:#b23a2e;color:#fff}
-@keyframes drift{to{translate:0 -10px}}
-.stage.held .chip{left:50%;top:50%;opacity:0;transform:translate(-50%,-50%) scale(.4)}
-.nowcard{position:absolute;left:50%;top:50%;width:min(86%,400px);transform:translate(-50%,-44%) scale(.92);opacity:0;transition:opacity .6s .5s,transform .6s .5s;background:#efe9df;color:#0b1226;border-radius:28px;padding:26px 28px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.stage .dot{position:absolute;border-radius:50%;background:rgba(239,233,223,.85);transition:opacity .5s}
+.stage.held .dot{opacity:0}
+@keyframes drift{to{translate:0 -8px}}
+.stage.held .chip{left:62%;top:30%;opacity:0;transform:translate(-50%,-50%) scale(.4)}
+.nowcard{position:absolute;left:50%;top:50%;width:min(82%,380px);transform:translate(-50%,-44%) scale(.92);opacity:0;transition:opacity .6s .5s,transform .6s .5s;background:#efe9df;color:#0b1226;border-radius:24px;padding:22px 24px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
 .stage.held .nowcard{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.photo-cap{font-size:13px;color:#9aa6c4;margin-top:12px;text-align:center}
+.stagewrap{justify-self:center;width:100%;max-width:640px}
 .nowcard .k{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#2a55e5}
 .nowcard .big{font-size:clamp(30px,3vw,40px);line-height:1;margin-top:12px}
 .nowcard .foot{font-size:14.5px;line-height:1.45;color:#4a4f5e;border-top:1px solid #d9cfbd;margin-top:16px;padding-top:12px}
@@ -141,8 +149,12 @@ h1,h2,h3{font-weight:400}
 .mapbox i{position:absolute;width:12px;height:12px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .mapbox .a{left:22%;top:58%;background:#2a55e5}.mapbox .b{left:64%;top:28%;background:#b23a2e}
 .mapbox svg{position:absolute;inset:0;width:100%;height:100%}
-.held{font-size:10.5px;color:#6b6b70;display:flex;flex-direction:column;gap:3px}
-.held span::before{content:"◦ ";color:#2a55e5}
+.goal{background:#eef2ff;border-radius:12px;padding:8px 9px;display:flex;flex-direction:column;gap:3px}
+.goal .gtag{align-self:flex-start;font-size:8.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#2a55e5;color:#fff;border-radius:4px;padding:2px 6px}
+.goal b{font-size:11.5px}.goal small{font-size:10px;line-height:1.3;color:#48484a}
+.gbar{height:6px;border-radius:3px;background:#d6ddf5;overflow:hidden;position:relative}.gbar i{display:block;height:100%;background:#2a55e5;box-shadow:inset -30px 0 0 #9fb6ff;min-width:0}
+.heldlist{font-size:10.5px;color:#6b6b70;display:flex;flex-direction:column;gap:3px}
+.heldlist span::before{content:"◦ ";color:#2a55e5}
 .ldate{text-align:center;font-size:12px;font-weight:600;margin-top:24px;opacity:.9}
 .lclock{text-align:center;font-size:62px;font-weight:700;line-height:1;letter-spacing:-.03em;margin:2px 0 auto}
 .glass{background:rgba(255,255,255,.22);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-radius:18px;padding:11px 12px;display:flex;flex-direction:column;gap:4px}
@@ -187,7 +199,7 @@ h1,h2,h3{font-weight:400}
 @media (max-width:560px){
  .loop{grid-template-columns:1fr}
  .lstep::after{display:none}
- .stage .chip{font-size:12px;padding:7px 11px}
+ .stage .chip{font-size:10px;padding:4px 8px}
  .week{min-height:240px;gap:5px}.ev{font-size:10.5px;padding:5px}
  .pat{grid-template-columns:1fr}.pat .pn{grid-row:auto}
 }
@@ -224,26 +236,30 @@ h1,h2,h3{font-weight:400}
           <a class="btn" href="#see" style="border:2px solid #efe9df;color:#efe9df;padding:14px 26px">See it work</a>
         </div>
       </div>
-      <div class="stage" id="stage" aria-label="A dozen open loops collapse into one card: Leave in 8 minutes. Pick up the kids.">
-        <span class="chip" style="--x:22%;--y:12%;--r:-4deg;--d:0s">camp sign-up</span>
-        <span class="chip" style="--x:70%;--y:9%;--r:3deg;--d:.6s">dentist Thursday</span>
-        <span class="chip hot" style="--x:48%;--y:24%;--r:-2deg;--d:1.1s">leave by 2:40</span>
-        <span class="chip" style="--x:17%;--y:34%;--r:5deg;--d:.3s">text Maya (sitter)</span>
-        <span class="chip" style="--x:82%;--y:31%;--r:-6deg;--d:1.4s">school form</span>
-        <span class="chip" style="--x:40%;--y:46%;--r:2deg;--d:.9s">recital Fri, 6pm</span>
-        <span class="chip" style="--x:78%;--y:52%;--r:4deg;--d:.2s">send invoice</span>
-        <span class="chip" style="--x:14%;--y:58%;--r:-3deg;--d:1.7s">call Mom</span>
-        <span class="chip" style="--x:50%;--y:66%;--r:-5deg;--d:.5s">birthday gift</span>
-        <span class="chip" style="--x:84%;--y:73%;--r:2deg;--d:1.2s">groceries</span>
-        <span class="chip" style="--x:24%;--y:80%;--r:4deg;--d:.8s">follow up with Dre</span>
-        <span class="chip" style="--x:62%;--y:88%;--r:-2deg;--d:1.5s">book pediatrician</span>
-        <span class="chip" style="--x:30%;--y:95%;--r:3deg;--d:.4s">workout</span>
+      <div class="stagewrap">
+      <div class="stage" id="stage" aria-label="A dad lost in thought, his open loops floating beside him, then collapsing into one card: Leave now. Pick up the kids.">
+        <img src="https://images.unsplash.com/photo-1604183667964-bce80268b39d?auto=format&amp;fit=crop&amp;w=1400&amp;q=80" alt="A man in a knit cap with his hand over his mouth, lost in thought">
+        <div class="veil"></div>
+        <span class="dot" style="left:47%;top:30%;width:7px;height:7px"></span>
+        <span class="dot" style="left:51%;top:25%;width:10px;height:10px"></span>
+        <span class="dot" style="left:56%;top:19%;width:14px;height:14px"></span>
+        <span class="chip" style="--x:73%;--y:9%;--r:-3deg;--d:0s">camp sign-up</span>
+        <span class="chip hot" style="--x:84%;--y:20%;--r:3deg;--d:.6s">leave by 2:40</span>
+        <span class="chip" style="--x:68%;--y:30%;--r:-2deg;--d:1.1s">dentist Thursday</span>
+        <span class="chip" style="--x:86%;--y:40%;--r:4deg;--d:.3s">school form</span>
+        <span class="chip" style="--x:71%;--y:50%;--r:-4deg;--d:1.4s">text Maya (sitter)</span>
+        <span class="chip" style="--x:87%;--y:60%;--r:2deg;--d:.9s">recital Fri, 6pm</span>
+        <span class="chip" style="--x:69%;--y:70%;--r:3deg;--d:.2s">birthday gift</span>
+        <span class="chip" style="--x:86%;--y:80%;--r:-3deg;--d:1.7s">send invoice</span>
+        <span class="chip" style="--x:71%;--y:90%;--r:2deg;--d:.5s">call Mom back</span>
         <div class="nowcard">
           <p class="k"><span class="mico">M</span>Now <span class="pulse" style="margin-left:auto"></span></p>
-          <p class="big serif">Leave in 8 minutes. Pick up the kids.</p>
+          <p class="big serif">Leave in <span data-countdown="480">8:00</span>. Pick up the kids.</p>
           <p class="foot">Everything else is held. Manny brings it back when it matters.</p>
         </div>
       </div>
+      </div>
+</div>
     </div>
   </div>
 </section>
@@ -262,7 +278,7 @@ h1,h2,h3{font-weight:400}
 <section>
   <div class="wrap sec">
     <p class="eyebrow" style="color:#2a55e5;margin-bottom:14px">The mental load</p>
-    <h2 class="serif h2" style="max-width:18ch">The calendar isn't the problem. <span style="font-style:italic;color:#2a55e5">We're carrying the calendar.</span></h2>
+    <h2 class="serif h2" style="max-width:18ch">Four things on the calendar. <span style="font-style:italic;color:#2a55e5">Eighteen in our head.</span></h2>
     <p class="lede" style="margin-top:22px">Most of a day's effort never shows up on a schedule. It goes into remembering, anticipating, sequencing, coordinating, deciding and following up. That work is real. It just doesn't get a time block.</p>
     <div class="cvm">
       <div class="pane" style="background:#fff">
@@ -299,7 +315,7 @@ h1,h2,h3{font-weight:400}
         <p class="n">01 · Orchestrate</p>
         <h3 class="serif">Figure out what matters now.</h3>
         <p>Manny weighs everything at once, so we don't have to:</p>
-        <div class="chips-rail"><span>commitments</span><span>calendar</span><span>priorities</span><span>who's home</span><span>time left</span><span>what it blocks</span></div>
+        <div class="chips-rail"><span>calendar</span><span>commitments</span><span>goals</span><span>priorities</span><span>location</span><span>traffic</span><span>who's home</span><span>time left</span><span>energy</span><span>what it blocks</span><span>+ any context that matters</span></div>
       </div>
       <div class="lstep act">
         <p class="n">02 · Activate</p>
@@ -364,6 +380,7 @@ h1,h2,h3{font-weight:400}
         <div class="acard hl">
           <p class="src">Before your 1:00 · 42 min</p>
           <p class="nt">High-protein lunch, 3 min walk from your gate.</p>
+          <div class="goal"><span class="gtag">Goal · Fitness</span><b>Half marathon, April 12</b><div class="gbar"><i style="width:39%"></i></div><small>62g of 160g protein today. This lunch gets you to 108g.</small></div>
           <div class="mapbox"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M24 64 C 40 60, 50 40, 66 34" stroke="#2a55e5" stroke-width="2.5" fill="none" stroke-dasharray="4 3"/></svg><i class="a"></i><i class="b"></i></div>
           <div class="chips2"><span class="pri">Take me there</span><span>Something else</span></div>
         </div>
@@ -374,9 +391,9 @@ h1,h2,h3{font-weight:400}
         </div>
         <div class="acard">
           <p class="src">Quiet until it matters</p>
-          <div class="held"><span>Camp sign-up · after your 1:00</span><span>Reply to coach · tonight</span><span>Recital flowers · Friday 4pm</span></div>
+          <div class="heldlist"><span>Camp sign-up · after your 1:00</span><span>Reply to coach · tonight</span><span>Recital flowers · Friday 4pm</span></div>
         </div>
-      </div></div><figcaption><b>Context.</b> Where we are changes what matters now.</figcaption></figure>
+      </div></div><figcaption><b>Context.</b> Where we are, tied to where we're going.</figcaption></figure>
 
       <figure class="pf"><div class="iph"><div class="iscr lock">
         <div class="sbar"><span></span><span>●●●</span></div><div class="island"></div>
@@ -384,7 +401,7 @@ h1,h2,h3{font-weight:400}
         <p class="quiet">1 notification today</p>
         <div class="glass">
           <div class="nhead"><span class="mico">M</span><b>Manny</b><span>now</span></div>
-          <p class="nt" style="color:#fff">Recital at 6. Leave by 5:10.</p>
+          <p class="nt" style="color:#fff">Recital at 6. Leave in <span data-countdown="1079">17:59</span>.</p>
           <p class="nb">Flowers are on your way: Trader Joe's, 2 min off route. Zoe's outfit is on the hook by the door.</p>
         </div>
         <div class="lacts" style="margin-top:10px"><span class="pri">Start drive</span><span>Snooze 10</span></div>
@@ -398,7 +415,8 @@ h1,h2,h3{font-weight:400}
 <section style="background:#e4dccd">
   <div class="wrap sec">
     <p class="eyebrow" style="color:#2a55e5;margin-bottom:14px">How Manny behaves</p>
-    <h2 class="serif h2" style="max-width:16ch">Manny shouldn't bombard us. <span style="font-style:italic;color:#2a55e5">A ping has to earn the interruption.</span></h2>
+    <h2 class="serif h2" style="max-width:17ch">Most tech is built to take our attention. <span style="font-style:italic;color:#2a55e5">Manny is built to give it back.</span></h2>
+    <p class="lede" style="margin-top:22px">Tech shouldn't pull us away from what we're building. It should pull us toward it. So every ping has to earn the interruption.</p>
     <div class="rules">
       <div class="rule"><p class="rk">Rule 01</p><h3 class="serif">Drafts. Never sends.</h3><p>Manny writes the text to the teacher, the note to our partner, the reply to the coach, in our voice. We read it and tap send. Nothing goes out without us.</p></div>
       <div class="rule"><p class="rk">Rule 02</p><h3 class="serif">Just in time.</h3><p>No nag list. Manny brings a thing back at the moment it can actually get done, with the first step already teed up.</p></div>
@@ -438,8 +456,8 @@ h1,h2,h3{font-weight:400}
 <section id="waitlist" style="background:#ffff33;color:#0b1226">
   <div class="wrap" style="padding-top:96px;padding-bottom:96px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:40px">
     <div style="flex:1 1 420px;min-width:0">
-      <h2 class="serif" style="font-size:clamp(40px,4.4vw,72px);line-height:.95">For too many commitments, decisions, inbounds and competing priorities, <span style="font-style:italic;color:#2a55e5">there's Manny.</span></h2>
-      <p style="font-size:19px;line-height:1.5;margin-top:18px;max-width:44ch">Built first for dads doing the work. Made for the whole house. Join the waitlist and pick Manny to get it first.</p>
+      <h2 class="serif" style="font-size:clamp(44px,5.4vw,88px);line-height:.95"><span class="sr">For life's many moving parts, there's Manny.</span><span aria-hidden="true">For life's many</span> <span class="cyc cyc2" aria-hidden="true"><span class="in">commitments,</span></span> <span aria-hidden="true">there's Manny.</span></h2>
+      <p style="font-size:19px;line-height:1.5;margin-top:18px;max-width:44ch">Built first for dads doing the work. Made for the whole house. Join the waitlist to get Manny first.</p>
     </div>
     <div style="flex:1 1 380px;min-width:0;background:#ffffff;border-radius:28px;padding:20px"><iframe src="https://link.contentcreatormachine.com/widget/form/ylVeGlftx88Oae2NtkoT" style="width:100%;height:420px;border:none;border-radius:16px;display:block" id="inline-ylVeGlftx88Oae2NtkoT" data-layout="{'id':'INLINE'}" data-trigger-type="alwaysShow" data-trigger-value="" data-activation-type="alwaysActivated" data-activation-value="" data-deactivation-type="neverDeactivate" data-deactivation-value="" data-form-name="CN Site | Run Home Waitlist" data-height="420" data-layout-iframe-id="inline-ylVeGlftx88Oae2NtkoT" data-form-id="ylVeGlftx88Oae2NtkoT" data-cookie-consent="true" data-cookie-consent-provider="auto" title="CN Site | Run Home Waitlist"></iframe></div>
   </div>
@@ -459,26 +477,30 @@ h1,h2,h3{font-weight:400}
 </footer>
 
 <script>
-/* hero: cycle the word after "For life's many" */
-(function(){
-  var words=["meal preps,","meetings,","recitals,","birthday gifts,","trip reservations,","permission slips,","pickups,","playdates,","date nights,","sign-ups,","group chats,","practices,","moving parts,"];
-  var box=document.getElementById('cyc');if(!box)return;
+/* cycle the word after "For life's many" (hero and closer) */
+function cycler(box,words,delay){
+  if(!box)return;
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var i=0,cur=box.firstElementChild;
   function under(el){box.style.setProperty('--uw',el.offsetWidth*0.98+'px')}
   requestAnimationFrame(function(){under(cur)});
-  setInterval(function(){
+  setTimeout(function(){setInterval(function(){
     i=(i+1)%words.length;
     if(reduce){cur.textContent=words[i];under(cur);return}
     var nx=document.createElement('span');nx.className='wait';nx.textContent=words[i];box.appendChild(nx);
-    box.style.setProperty('--uw','0px');
-    void nx.offsetWidth;
+    box.style.setProperty('--uw','0px');void nx.offsetWidth;
     cur.className='out';nx.className='in';
     var old=cur;setTimeout(function(){old.remove()},600);
     cur=nx;setTimeout(function(){under(cur)},300);
-  },2200);
+  },2200)},delay||0);
   window.addEventListener('resize',function(){under(cur)});
-})();
+}
+cycler(document.getElementById('cyc'),["meal preps,","meetings,","recitals,","birthday gifts,","trip reservations,","permission slips,","pickups,","playdates,","date nights,","sign-ups,","group chats,","practices,","moving parts,"]);
+cycler(document.querySelector('.cyc2'),["commitments,","decisions,","inbounds,","priorities,","school emails,","doctor visits,","side projects,","bedtimes,","moving parts,"],1100);
+
+/* live countdowns (hero Now card, lock screen) */
+(function(){function fmt(t){return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')}
+document.querySelectorAll('[data-countdown]').forEach(function(e){var st=+e.getAttribute('data-countdown'),t=st;setInterval(function(){t=t>0?t-1:st;e.textContent=fmt(t)},1000)})})();
 
 /* hero: chips collapse into the Now card, then spread back out */
 (function(){
